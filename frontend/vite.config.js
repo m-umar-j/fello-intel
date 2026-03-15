@@ -1,21 +1,11 @@
-FROM node:18 AS build-step
-WORKDIR /app/frontend
-COPY frontend/package*.json ./
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
-RUN npm install --legacy-peer-deps
-
-COPY frontend/ ./
-RUN npm run build
-
-FROM python:3.11-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-COPY --from=build-step /app/frontend/dist /app/frontend/dist
-
-ENV PYTHONPATH=/app
-ENV PYTHONUNBUFFERED=1
-
-EXPOSE 7860
-CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "7860"]
+// https://vitejs.dev
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+})
