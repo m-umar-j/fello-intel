@@ -1,5 +1,5 @@
 # Stage 1: Build React
-FROM node:18 AS build-step
+FROM node:22 AS build-step
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
 RUN npm install --legacy-peer-deps
